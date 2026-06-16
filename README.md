@@ -1,3 +1,5 @@
+LINK: https://arkin-ainyx.onrender.com
+
 # Ainyx User API
 
 RESTful API for managing users with `name` and `dob` (date of birth). Age is calculated dynamically when fetching user details.
