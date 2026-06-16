@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ainyx
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/migrations/001_create_users.sql:/docker-entrypoint-initdb.d/001_create_users.sql
+
+  api:
+    build: .
+    ports:
+      - "8081:8081"
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/ainyx?sslmode=disable
+      PORT: "8081"
+      LOG_LEVEL: info
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:
